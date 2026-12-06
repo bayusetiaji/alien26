@@ -1,59 +1,57 @@
 # ALIEN 26
 
-A small, self-contained tribute to *Space Invaders*, written in Rust with
-[macroquad](https://macroquad.rs/).
+Sebuah penghormatan kecil dan mandiri untuk *Space Invaders*, ditulis dalam
+Rust dengan [macroquad](https://macroquad.rs/).
 
-Everything is drawn with primitive shapes and procedurally generated sound
-effects — there are no asset files to manage.
+Semua digambar dengan bentuk primitif dan efek suara yang dihasilkan secara
+prosedural — tidak ada file aset yang perlu dikelola.
 
-See [GDD.md](GDD.md) for the full game design document (in Indonesian).
+Lihat [GDD.md](GDD.md) untuk dokumen desain game selengkapnya.
 
-## Run
+## Menjalankan
 
 ```sh
 cargo run --release
 ```
 
-`cargo run` (debug) also works; the dev profile is set up to keep the game
-smooth while remaining debuggable.
+`cargo run` (debug) juga bisa; profil dev diatur agar permainan tetap mulus
+sekaligus mudah di-debug.
 
-## Controls
+## Kontrol
 
-| Key | Action |
+| Tombol | Aksi |
 | --- | --- |
-| `A` / `D` or `←` / `→` | Move |
-| `Space` | Fire |
-| `P` / `Esc` | Pause / resume |
+| `A` / `D` atau `←` / `→` | Bergerak |
+| `Space` | Menembak |
+| `P` / `Esc` | Pause / lanjut |
 | `M` | Mute / unmute |
-| `Enter` | Start / restart |
+| `Enter` | Mulai / ulang |
 
-## What is in the game
+## Yang ada di dalam game
 
-- 5 × 11 invader formation that marches, speeds up as it thins out, and
-  descends one row at a time
-- Three invader types with two animation frames and classic point values
+- Formasi alien 5 × 11 yang berbaris, makin cepat saat formasi menipis, dan
+  turun satu baris setiap kali menyentuh tepi
+- Tiga jenis alien dengan dua frame animasi dan nilai poin klasik
   (30 / 20 / 10)
-- Destructible shields that are carved away by both player shots and
-  falling bombs
-- A bonus mystery UFO that crosses the top of the screen
-- Enemy bombs with several difficulty settings per wave
-- Extra ship every 4,000 points
-- Persistent high score (`alien26.highscore`)
-- Screen shake-free retro presentation: pixel sprites, starfield, scanlines,
-  particle explosions and floating score popups
-- Procedurally synthesised 8-bit style sound effects, including the classic
-  four-note marching loop
+- Shield yang bisa hancur, terkikis oleh tembakan pemain maupun bom musuh
+- UFO misteri sebagai bonus yang melintas di bagian atas layar
+- Bom musuh dengan beberapa tingkat kesulitan per wave
+- Kapal tambahan setiap 4.000 poin
+- High score persisten (`alien26.highscore`)
+- Presentasi retro tanpa screen shake: sprite piksel, medan bintang, scanline,
+  ledakan partikel, dan skor melayang
+- Efek suara 8-bit yang disintesis secara prosedural, termasuk loop march
+  empat nada klasik
 
-## Code layout
+## Struktur kode
 
-| File | Purpose |
+| File | Fungsi |
 | --- | --- |
-| `src/main.rs` | Window setup and the main loop |
-| `src/game.rs` | Game state, simulation, collisions and rendering |
-| `src/sprites.rs` | ASCII pixel-art sprites and the sprite renderer |
-| `src/audio.rs` | In-memory WAV synthesis and sound playback |
-| `src/rng.rs` | Tiny xorshift RNG used for game randomness |
+| `src/main.rs` | Setup jendela dan main loop |
+| `src/game.rs` | State game, simulasi, tabrakan, dan rendering |
+| `src/sprites.rs` | Sprite pixel-art ASCII dan renderer sprite |
+| `src/audio.rs` | Sintesis WAV di memori dan pemutaran suara |
+| `src/rng.rs` | RNG xorshift kecil untuk keacakan game |
 
-Gameplay tuning (movement speed, fire rate, march tempo, bomb pressure,
-UFO timing and score rewards) lives in the constants near the top of
-`src/game.rs`.
+Tuning gameplay (kecepatan gerak, fire rate, tempo march, tekanan bom, timing
+UFO, dan reward skor) berada di konstanta di bagian atas `src/game.rs`.
