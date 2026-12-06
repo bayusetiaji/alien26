@@ -35,7 +35,7 @@ smooth while remaining debuggable.
   falling bombs
 - A bonus mystery UFO that crosses the top of the screen
 - Enemy bombs with several difficulty settings per wave
-- Extra ship every 5,000 points
+- Extra ship every 4,000 points
 - Persistent high score (`alien26.highscore`)
 - Screen shake-free retro presentation: pixel sprites, starfield, scanlines,
   particle explosions and floating score popups
@@ -51,3 +51,7 @@ smooth while remaining debuggable.
 | `src/sprites.rs` | ASCII pixel-art sprites and the sprite renderer |
 | `src/audio.rs` | In-memory WAV synthesis and sound playback |
 | `src/rng.rs` | Tiny xorshift RNG used for game randomness |
+
+Gameplay tuning (movement speed, fire rate, march tempo, bomb pressure,
+UFO timing and score rewards) lives in the constants near the top of
+`src/game.rs`.

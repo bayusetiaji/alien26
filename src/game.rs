@@ -21,9 +21,9 @@ const EDGE: f32 = 30.0;
 const PLAYER_PX: f32 = 3.0;
 const PLAYER_Y: f32 = 644.0;
 const PLAYER_HALF_W: f32 = 19.5;
-const PLAYER_SPEED: f32 = 330.0;
+const PLAYER_SPEED: f32 = 365.0;
 
-const BULLET_SPEED: f32 = 780.0;
+const BULLET_SPEED: f32 = 920.0;
 
 const BUNKER_CELL: f32 = 6.0;
 const BUNKER_COLS: usize = 13;
@@ -36,7 +36,7 @@ const UFO_W: f32 = 48.0;
 const UFO_H: f32 = 21.0;
 
 const HIGH_SCORE_FILE: &str = "alien26.highscore";
-const EXTRA_SHIP_EVERY: u32 = 5_000;
+const EXTRA_SHIP_EVERY: u32 = 4_000;
 
 const BUNKER_SHAPE: [&str; BUNKER_ROWS] = [
     "..XXXXXXXXX..",
@@ -288,8 +288,8 @@ impl Game {
             bullet: None,
             bombs: Vec::new(),
             ufo: None,
-            ufo_timer: 20.0,
-            bomb_timer: 2.0,
+            ufo_timer: 18.0,
+            bomb_timer: 1.8,
             shields: Vec::new(),
             particles: Vec::new(),
             texts: Vec::new(),
@@ -393,12 +393,12 @@ impl Game {
 
         self.direction = 1.0;
         self.anim_frame = 0;
-        self.step_timer = 0.9;
+        self.step_timer = 0.7;
         self.bullet = None;
         self.bombs.clear();
         self.ufo = None;
-        self.ufo_timer = self.rng.range(15.0, 26.0);
-        self.bomb_timer = self.rng.range(1.4, 2.4);
+        self.ufo_timer = self.rng.range(12.0, 21.0);
+        self.bomb_timer = self.rng.range(1.2, 2.1);
         self.particles.clear();
         self.texts.clear();
         self.shields = make_bunkers();
@@ -423,7 +423,7 @@ impl Game {
                 x: self.player.x,
                 y: PLAYER_Y - 14.0,
             });
-            self.player.cooldown = 0.32;
+            self.player.cooldown = 0.24;
             self.sfx.shoot();
         }
 
@@ -436,7 +436,7 @@ impl Game {
 
         if self.alive_count() == 0 {
             self.state = State::LevelClear;
-            self.state_timer = 1.9;
+            self.state_timer = 1.5;
             self.bullet = None;
             self.bombs.clear();
             self.sfx.level_clear();
@@ -493,18 +493,18 @@ impl Game {
 
     fn step_interval(&self) -> f32 {
         let alive_fraction = self.alive_count() as f32 / (COLS * ROWS) as f32;
-        let base = (0.62 - 0.045 * self.level.saturating_sub(1) as f32).max(0.18);
-        (base * (0.26 + 0.74 * alive_fraction)).max(0.05)
+        let base = (0.58 - 0.04 * self.level.saturating_sub(1) as f32).max(0.17);
+        (base * (0.28 + 0.72 * alive_fraction)).max(0.055)
     }
 
     fn spawn_bombs(&mut self, dt: f32) {
         self.bomb_timer -= dt;
-        let max_bombs = (2 + self.level as usize).min(6);
+        let max_bombs = (2 + self.level as usize).min(5);
         if self.bomb_timer > 0.0 || self.bombs.len() >= max_bombs {
             return;
         }
 
-        self.bomb_timer = (1.65 - 0.07 * self.level as f32).max(0.5) * self.rng.range(0.7, 1.35);
+        self.bomb_timer = (1.55 - 0.06 * self.level as f32).max(0.55) * self.rng.range(0.7, 1.35);
 
         // Pick a random column and fire from its lowest surviving alien.
         let mut shooters: Vec<usize> = Vec::new();
@@ -530,7 +530,7 @@ impl Game {
 
         let alien = self.aliens[shooters[self.rng.below(shooters.len())]];
         let (ax, ay, aw, ah) = alien_rect(self.grid_x, self.grid_y, alien);
-        let vy = 235.0 + self.level as f32 * 14.0 + self.rng.range(0.0, 40.0);
+        let vy = 240.0 + self.level as f32 * 12.0 + self.rng.range(0.0, 36.0);
 
         self.bombs.push(Bomb {
             x: ax + aw * 0.5,
@@ -706,7 +706,7 @@ impl Game {
 
     fn update_ufo(&mut self, dt: f32) {
         if let Some(mut ufo) = self.ufo {
-            ufo.x += ufo.dir * 135.0 * dt;
+            ufo.x += ufo.dir * 150.0 * dt;
             if ufo.x < -60.0 || ufo.x > WIDTH + 20.0 {
                 self.ufo = None;
             } else {
@@ -722,7 +722,7 @@ impl Game {
             let table = [50, 100, 150, 200, 300];
             let points = table[self.rng.below(table.len())];
             self.ufo = Some(Ufo { x, dir, points });
-            self.ufo_timer = self.rng.range(18.0, 30.0);
+            self.ufo_timer = self.rng.range(15.0, 25.0);
         }
     }
 
@@ -1162,7 +1162,46 @@ impl Game {
     }
 
     fn draw_game_over_overlay(&self) {
-        self.dim(0.62);
+        self.dim(0.5);
+
+        // Semi-transparent panel keeps the result readable while the
+        // battle stays faintly visible behind it.
+        let panel_x = WIDTH * 0.5 - 280.0;
+        let panel_y = 204.0;
+        let panel_w = 560.0;
+        let panel_h = 320.0;
+
+        draw_rectangle(
+            panel_x + 6.0,
+            panel_y + 6.0,
+            panel_w,
+            panel_h,
+            Color::new(0.0, 0.0, 0.0, 0.32),
+        );
+        draw_rectangle(
+            panel_x,
+            panel_y,
+            panel_w,
+            panel_h,
+            Color::new(0.0, 0.0, 0.0, 0.55),
+        );
+        draw_rectangle_lines(
+            panel_x,
+            panel_y,
+            panel_w,
+            panel_h,
+            2.0,
+            Color::new(1.0, 0.35, 0.42, 0.8),
+        );
+        draw_rectangle_lines(
+            panel_x + 7.0,
+            panel_y + 7.0,
+            panel_w - 14.0,
+            panel_h - 14.0,
+            1.0,
+            Color::new(1.0, 0.35, 0.42, 0.22),
+        );
+
         draw_text_at_center(
             "GAME OVER",
             WIDTH * 0.5,
