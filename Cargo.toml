@@ -1,0 +1,15 @@
+[package]
+name = "alien26"
+version = "0.1.0"
+edition = "2024"
+
+[dependencies]
+macroquad = { version = "0.4.16", features = ["audio"] }
+
+# Keep the game fast in debug builds without optimising our own code to
+# the point that it becomes hard to debug.
+[profile.dev]
+opt-level = 1
+
+[profile.dev.package."*"]
+opt-level = 3
