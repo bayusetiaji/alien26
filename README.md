@@ -6,6 +6,8 @@ A small, self-contained tribute to *Space Invaders*, written in Rust with
 Everything is drawn with primitive shapes and procedurally generated sound
 effects — there are no asset files to manage.
 
+See [GDD.md](GDD.md) for the full game design document (in Indonesian).
+
 ## Run
 
 ```sh
